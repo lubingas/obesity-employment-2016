@@ -1,6 +1,6 @@
 % Obesity and employment duration: continuous-time hazards analyses
-% CSSS 544 course project (2016), revised November 2026.
-% Compile with:  xelatex prj_poster.tex   (fonts are loaded from fonts/, SIL Open Font License)
+% CSSS 544 course project (2016), revised 2026. Page 1 is the poster, page 2 the working.
+% Compile with:  xelatex prj_poster.tex   (twice, for the header; fonts are loaded from fonts/, SIL Open Font License)
 % Figures and Table 1 are written by R/06_poster.R into figures/.
 \documentclass{article}
 \usepackage[paperwidth=60cm, paperheight=48cm, margin=0cm]{geometry}
@@ -14,109 +14,171 @@
 \usepackage{enumitem}
 \usepackage{ragged2e}
 \usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Obesity and Employment Duration: Continuous-Time Hazards Analyses}, pdfauthor={Solomon J. Lubinga}}
 \pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{0.4em}
+\setlength{\parskip}{0.45em}
 
-% ---- fonts: the website's pair ----
+% ---- fonts: EB Garamond for titles and equations, Source Sans 3 for everything else ----
 \defaultfontfeatures{Ligatures = TeX}
-% Source Serif 4 for prose and headings, Inter for labels, figures and the table
-\setmainfont{SourceSerif4}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-It,
+\setmainfont{SourceSans3}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-It,
   BoldFont = *-Semibold, BoldItalicFont = *-SemiboldIt]
-\setsansfont{Inter}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-Italic,
-  BoldFont = *-SemiBold]
-\newfontfamily\intermed{Inter-Medium}[Path = fonts/, Extension = .otf]
-\newfontfamily\tabfont{Inter}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-Italic,
-  BoldFont = *-SemiBold, Numbers = Monospaced]
-\newfontfamily\serifsemi{SourceSerif4-Semibold}[Path = fonts/, Extension = .otf]
-\newfontfamily\seriflight{SourceSerif4-Light}[Path = fonts/, Extension = .otf]
-% maths: Latin Modern Math for symbols, Source Serif 4 for letters and digits
-\setmathfont{Latin Modern Math}
-\setmathfont{SourceSerif4-It.otf}[Path = fonts/, range = it/{latin,Latin,greek,Greek}]
-\setmathfont{SourceSerif4-Regular.otf}[Path = fonts/, range = {up/{latin,Latin,num,Greek}, "2212}]
+\setsansfont{SourceSans3}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-It,
+  BoldFont = *-Semibold, BoldItalicFont = *-SemiboldIt]
+\newfontfamily\tabfont{SourceSans3}[Path = fonts/, Extension = .otf, UprightFont = *-Regular, ItalicFont = *-It,
+  BoldFont = *-Semibold, Numbers = Monospaced]
+\newfontfamily\garamond{EBGaramond}[Path = fonts/, Extension = .otf, UprightFont = *-Medium, ItalicFont = *-Italic,
+  BoldFont = *-SemiBold, Numbers = Lining]
+% maths: Garamond-Math, with the alternate h (set 10), because the default italic h looks like a b
+\setmathfont{Garamond-Math.otf}[Path = fonts/, StylisticSet = {3,10}]
+\AtBeginDocument{\thickmuskip=5mu\medmuskip=4mu}   % fixed spaces, so ragged lines don't stretch the maths
 
-% ---- colours: the website's light palette ----
-\definecolor{panel}{HTML}{17213A}
-\definecolor{panelfg}{HTML}{EEECE6}
-\definecolor{panelmuted}{HTML}{A7B1C6}
-\definecolor{panelaccent}{HTML}{A9C3E6}
-\definecolor{accent}{HTML}{2C5282}
-\definecolor{accentlight}{HTML}{EBF0F8}
-\definecolor{fg}{HTML}{1A1A17}
-\definecolor{fgsoft}{HTML}{3B3A35}
-\definecolor{muted}{HTML}{5C5B55}
-\definecolor{border}{HTML}{E2E1DC}
-\color{fg}
+% ---- colours: the slide design (Okabe-Ito accents on warm paper) ----
+\definecolor{paper}{HTML}{FBFAF6}
+\definecolor{tint}{HTML}{F0EEE6}
+\definecolor{rule}{HTML}{CFCBBE}
+\definecolor{ink}{HTML}{1E2A36}
+\definecolor{soft}{HTML}{465360}
+\definecolor{navy}{HTML}{14263A}
+\definecolor{onnavy}{HTML}{F4F1E8}
+\definecolor{onnavysoft}{HTML}{D5DCE3}
+\definecolor{onnavymuted}{HTML}{B9C4CF}
+\definecolor{blue}{HTML}{0072B2}
+\definecolor{verm}{HTML}{D55E00}
+\definecolor{vermtext}{HTML}{A84800}
+\definecolor{orange}{HTML}{E69F00}
+\pagecolor{paper}
+\color{ink}
 
 % ---- building blocks ----
-\newcommand{\bodysize}{\fontsize{13}{18.5}\selectfont\RaggedRight}
-\newcommand{\sect}[1]{\par\vspace{0.75em}{\serifsemi\fontsize{27}{32}\selectfont\color{fg}#1}\par\vspace{0.15em}%
-  {\color{accent}\rule{\linewidth}{1.6pt}}\par\vspace{0.3em}}
-\newcommand{\model}[2]{\par\vspace{0.4em}{\intermed\fontsize{14.5}{18}\selectfont
-  \tikz[baseline=(n.base)]\node[fill=accent, text=white, circle, inner sep=1.6pt, minimum size=1.35em, font=\intermed\fontsize{12}{12}\selectfont](n){#1};%
-  \hspace{0.35em}\color{accent}#2}\par\vspace{0.1em}}
-\newcommand{\figcap}[2]{\par\vspace{0.15em}{\sffamily\fontsize{11.5}{16}\selectfont\color{muted}%
-  {\color{fg}\textbf{#1}}\hspace{0.4em}#2}\par}
-\newcommand{\fig}[1]{{\sffamily\fontsize{11}{13.2}\selectfont\input{figures/#1}}}
-\newcommand{\lab}[1]{{\sffamily\fontsize{11}{13}\selectfont\color{muted}#1}}
-\setlist[itemize]{leftmargin=1.1em, itemsep=0.15em, topsep=0.1em, label={\color{accent}\textbullet}}
+\newcommand{\bodysize}{\fontsize{17}{23}\selectfont\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\worksize}{\fontsize{15.5}{20.6}\selectfont\RaggedRight\hyphenpenalty=10000\exhyphenpenalty=10000}
+% a section: accent rule on top, then a title that states the point
+\newcommand{\sect}[2][blue]{\par{\color{#1}\rule{\linewidth}{3pt}}\par\vspace{0.25em}%
+  {\garamond\bfseries\fontsize{30}{33}\selectfont\color{ink}#2\par}\vspace{0.35em}}
+\newcommand{\model}[2]{\par\vspace{0.55em}{\bfseries\fontsize{16}{20}\selectfont\color{blue}#1\hspace{0.5em}\color{ink}#2}\par\vspace{0.1em}}
+\newcommand{\figcap}[2]{\par\vspace{0.2em}{\fontsize{13}{17.5}\selectfont\color{soft}{\color{ink}\textbf{#1}}\hspace{0.4em}#2}\par}
+\newcommand{\fig}[2][11]{{\fontsize{#1}{\dimexpr #1pt*6/5\relax}\selectfont\input{figures/#2}}}
+\newcommand{\lab}[1]{{\fontsize{13}{15}\selectfont\color{soft}#1}}
+\setlist[itemize]{leftmargin=0.9em, itemsep=0.25em, topsep=0.1em, parsep=0pt, label={\color{blue}\textbullet}}
 
-\newlength{\colw}\setlength{\colw}{18.1cm}
-\newlength{\gutter}\setlength{\gutter}{1.25cm}
+\newlength{\side}\setlength{\side}{2.2cm}
 
 \begin{document}
 % ======================================================================
-% header: the website's dark identity panel
+% PAGE 1: the poster
 % ======================================================================
 \begin{tikzpicture}[remember picture, overlay]
-  \fill[panel] (current page.north west) rectangle ([yshift=-6.4cm]current page.north east);
-  \fill[accent] ([yshift=-6.4cm]current page.north west) rectangle ([yshift=-6.55cm]current page.north east);
-  \node[anchor=north west, align=left, inner sep=0pt] at ([xshift=1.6cm, yshift=-1.15cm]current page.north west)
-    {{\serifsemi\fontsize{44}{50}\selectfont\color{panelfg}Obesity and Employment Duration: Continuous-Time Hazards Analyses}\\[0.6cm]
-     {\intermed\fontsize{21}{26}\selectfont\color{panelfg}Solomon J. Lubinga}\\[0.2cm]
-     {\sffamily\fontsize{16}{20}\selectfont\color{panelmuted}The Comparative Health Outcomes, Policy, and Economics (CHOICE) Institute, University of Washington*}\\[0.15cm]
-     {\sffamily\fontsize{12}{15}\selectfont\color{panelmuted}*Formerly}};
-  \node[anchor=south east, align=right, inner sep=0pt] at ([xshift=-1.6cm, yshift=-5.55cm]current page.north east)
-    {\sffamily\fontsize{15}{21}\selectfont\color{panelmuted}%
+  \fill[navy] (current page.north west) rectangle ([yshift=-9.6cm]current page.north east);
+  \fill[orange] ([xshift=\side, yshift=-1.5cm]current page.north west) rectangle ++(3cm,-0.19cm);
+  \node[anchor=north west, align=left, inner sep=0pt] at ([xshift=\side, yshift=-2.45cm]current page.north west)
+    {{\garamond\fontsize{54}{60}\selectfont\color{onnavy}Obesity and Employment Duration: Continuous-Time Hazards Analyses}\\[0.35cm]
+     {\garamond\fontsize{31}{36}\selectfont\color{onnavysoft}Obese workers left employment sooner, but this survey cannot show whether weight or leaving came first}};
+  \node[anchor=south west, align=left, inner sep=0pt] at ([xshift=\side, yshift=-8.7cm]current page.north west)
+    {{\bfseries\fontsize{21}{26}\selectfont\color{onnavy}Solomon J. Lubinga}\\[0.1cm]
+     {\fontsize{17}{21}\selectfont\color{onnavymuted}The Comparative Health Outcomes, Policy, and Economics (CHOICE) Institute, University of Washington (formerly)}};
+  \node[anchor=south east, align=right, inner sep=0pt] at ([xshift=-\side, yshift=-8.7cm]current page.north east)
+    {\fontsize{17}{23}\selectfont\color{onnavymuted}%
      \begin{tabular}{@{}r@{}}
-       CSSS 544 course project, March 2016\\
-       {\color{panelfg}Revised November 2026}\\
-       {\color{panelaccent}github.com/lubingas/obesity-employment-2016}
+       CSSS 544 course project, March 2016. Revised December 2026\\
+       {\color{onnavy}\href{https://github.com/lubingas/obesity-employment-2016}{github.com/lubingas/obesity-employment-2016}}
      \end{tabular}};
+  % source line
+  \node[anchor=south west, inner sep=0pt] at ([xshift=\side, yshift=1.1cm]current page.south west)
+    {\fontsize{13}{16}\selectfont\color{soft}Data: AHRQ, Medical Expenditure Panel Survey, Panel 14 (2009--2010). Intervals are 95\% confidence intervals. The models, diagnostics and all estimates are on page 2.};
 \end{tikzpicture}
 
-\vspace*{6.6cm}
-\hspace*{1.6cm}%
-% ======================================================================
-% column 1: introduction, data, methods
-% ======================================================================
-\begin{minipage}[t]{\colw}
+\vspace*{10.3cm}
+\hspace*{\side}%
+\begin{minipage}[t]{15.6cm}
 \bodysize
-\sect{Introduction}
+\sect{Do obese workers leave employment sooner?}
 Obesity, a body mass index (BMI) of 30 or more, rose among US adults from 16\% in the 1960s to 35.7\%.
 It is a key contributor to morbidity, mortality and health care spending.
-
 Weight discrimination at work is reported in several studies, mostly from self-reports or experimental vignettes.
 
-\textbf{Question:} do obese and non-obese workers differ in how long they stay employed?
-
-\sect{Data}
-\textbf{The Medical Expenditure Panel Survey (MEPS)} follows overlapping panels of the US civilian
+\vspace{1em}
+\sect{6,075 workers aged 17--55, 1,131 exits from employment}
+The Medical Expenditure Panel Survey (MEPS) follows overlapping panels of the US civilian
 non-institutionalised population, each interviewed five times over about two and a half years.
-This analysis uses Panel 14 (2009--2010).
+This analysis uses Panel 14.
 \begin{itemize}
-  \item \textbf{6,075 workers} aged 17--55; \textbf{1,131} left employment during follow-up.
+  \item \textbf{Obese:} mean BMI over rounds 3 and 5 above 30 (1,682 workers, 28\%).
   \item \textbf{Clock:} years since the current job started. Jobs already under way when follow-up began are
-        \emph{left-truncated} at the tenure reached then (1,227 jobs began during follow-up). People still
+        \emph{left-truncated} at the tenure reached then; 1,227 jobs began during follow-up. People still
         employed at the last interview are \emph{right-censored}.
-  \item \textbf{Exposure:} obese if the mean BMI over rounds 3 and 5 was above 30 (1,682, 28\%).
   \item \textbf{Covariates:} age, sex, race, marital status, insurance and income.
 \end{itemize}
 
-\sect{Statistical analyses}
+\vspace{1em}
+\sect{Three models, one answer}
+The covariates multiply a baseline hazard:
+\[ h(t \mid x_i, z_i) = h_0(t)\, e^{x_i\beta + z_i} \]
+\vspace{-0.6em}
+
+{\tabfont\fontsize{16.5}{26}\selectfont
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+\multicolumn{1}{@{}l}{\color{soft}Model} & {\color{soft}Hazard ratio, obese}\\
+\midrule
+Cox, $h_0(t)$ left free & 1.20 (1.06--1.37)\\
+Log-normal $h_0(t)$ & 1.20 (1.06--1.37)\\
+Log-normal with frailty, $z_i \sim N(0,\sigma^2)$ & 1.20 (1.06--1.37)\\
+\midrule
+\end{tabular*}\par}
+\vspace{0.3em}
+The frailty $z_i$ is for differences between workers that the covariates miss. Its estimated SD is zero.
+\end{minipage}%
+\hspace{1.8cm}%
+\begin{minipage}[t]{38.2cm}
+\bodysize
+\sect{After the first few years, fewer obese workers were still employed}
+\fig[17]{fig_km.tex}
+\vspace{-0.75em}\figcap{Figure 1.}{Time to first exit from employment, with log-normal and Weibull curves fitted to each group. Kaplan--Meier curves and the log-rank test use left-truncated risk sets.}
+
+\vspace{1.3em}
+\begin{minipage}[t]{20.6cm}
+\bodysize
+\sect[verm]{A 20\% higher hazard after adjustment}
+\fig[15]{fig_hr.tex}
+\vspace{-0.75em}\figcap{Figure 2.}{Hazard ratios of leaving employment, from the Cox model. Above 1: leaves sooner. Compared with white, married, uninsured, and poor or near-poor workers.}
+\end{minipage}%
+\hspace{1.6cm}%
+\begin{minipage}[t]{16cm}
+\bodysize
+\sect[verm]{Why this may not be an effect of obesity}
+\begin{itemize}
+  \item \textbf{Reverse causation.} BMI was measured partway through follow-up, so leaving work could have led to weight gain.
+  \item \textbf{Exit dates} were reconstructed from round data.
+  \item \textbf{All exits are treated alike}, whether a layoff, a quit or a move.
+  \item \textbf{One panel} of the survey.
+\end{itemize}
+
+\vspace{1.1em}
+\sect{Next: measure BMI first, then follow}
+An extension with MEPS 2009--2018 and the NLSY79 (1982--2021), measuring BMI before follow-up and splitting exits by reason, is under way.
+\end{minipage}
+\end{minipage}
+
+\newpage
+% ======================================================================
+% PAGE 2: the working
+% ======================================================================
+\begin{tikzpicture}[remember picture, overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-4.3cm]current page.north east);
+  \fill[orange] ([xshift=\side, yshift=-1.1cm]current page.north west) rectangle ++(2.2cm,-0.15cm);
+  \node[anchor=north west, inner sep=0pt] at ([xshift=\side, yshift=-1.75cm]current page.north west)
+    {\garamond\fontsize{42}{46}\selectfont\color{onnavy}The working: models, diagnostics and all estimates};
+  \node[anchor=south east, inner sep=0pt] at ([xshift=-\side, yshift=-3.2cm]current page.north east)
+    {\fontsize{16}{20}\selectfont\color{onnavymuted}Obesity and employment duration: continuous-time hazards analyses};
+\end{tikzpicture}
+
+\vspace*{5.3cm}
+\hspace*{\side}%
+\begin{minipage}[t]{17.4cm}
+\worksize
+\sect{How each model was estimated}
 Person $i$ enters at $\alpha_i$ and leaves or is censored at $t_i$; $\delta_i = 1$ marks an exit.
 Everyone with $\alpha_j < t \le t_j$ is at risk at time $t$.
-
 \model{1}{Kaplan--Meier estimates and the log-rank test}
 \[
 \hat S(t) = \prod_{t_k \le t}\Bigl(1 - \frac{d_k}{n_k}\Bigr), \qquad n_k = \#\{j : \alpha_j < t_k \le t_j\}
@@ -153,69 +215,59 @@ $\sigma = 0$ lies on the boundary, so the likelihood ratio test is referred to $
 Every likelihood is written out in R and maximised with \texttt{optim} (BFGS), with standard errors from the Hessian.
 Proportional hazards: $\log(-\log \hat S)$ plots and a score test
 on Schoenfeld residuals, $g(t) = \log t$. Fit: Cox--Snell, martingale and deviance residuals.
-\end{minipage}%
-\hspace{\gutter}%
-% ======================================================================
-% column 2: figures
-% ======================================================================
-\begin{minipage}[t]{\colw}
-\bodysize
-\sect{Results}
-\fig{fig_km.tex}
-\figcap{Figure 1.}{Kaplan--Meier estimates of time to first exit from employment by BMI, with log-normal and
-Weibull curves fitted to each group. Of six baselines fitted without covariates, the log-normal has the lowest AIC
-(6,974; log-logistic 7,003, Weibull 7,103).}
 
-\vspace{0.7em}
+\end{minipage}%
+\hspace{1.7cm}%
+\begin{minipage}[t]{17.4cm}
+\worksize
+\sect{Proportional hazards holds for obesity, and the models fit}
 \begin{minipage}[t]{0.333\linewidth}\lab{(a)}\\\fig{fig_phcheck.tex}\end{minipage}%
 \begin{minipage}[t]{0.333\linewidth}\lab{(b)}\\\fig{fig_schoenfeld.tex}\end{minipage}%
 \begin{minipage}[t]{0.333\linewidth}\lab{(c)}\\\fig{fig_coxsnell.tex}\end{minipage}
-\figcap{Figure 2.}{Proportional hazards and overall fit. (a) $\log(-\log \hat S(t))$ by BMI: close to parallel.
+\figcap{Figure 3.}{Proportional hazards and overall fit. (a) $\log(-\log \hat S(t))$ by BMI: close to parallel.
 (b) Scaled Schoenfeld residuals for BMI from the Cox model, with a spline smooth ${\pm}2$ SE; dashed line, $\hat\beta$.
 Score test for BMI $p = 0.57$; global test across 12 covariates $p = 0.064$, where only being formerly married departs
 ($p = 0.006$). (c) Cox--Snell residuals for the Cox and log-normal models: on the 45\textdegree{} line where 96\% of residuals lie ($r < 0.5$), above it in the sparse tail (52 exits).}
 
-\vspace{0.7em}
+\vspace{1.4em}
 \begin{minipage}[t]{0.333\linewidth}\lab{(a)}\\\fig{fig_martingale.tex}\end{minipage}%
 \begin{minipage}[t]{0.333\linewidth}\lab{(b)}\\\fig{fig_deviance.tex}\end{minipage}%
 \begin{minipage}[t]{0.333\linewidth}\lab{(c)}\\\fig{fig_profile.tex}\end{minipage}
-\figcap{Figure 3.}{Residuals and frailty. (a) Martingale residuals against age, with a lowess smooth: flat, so age enters linearly.
+\figcap{Figure 4.}{Residuals and frailty. (a) Martingale residuals against age, with a lowess smooth: flat, so age enters linearly.
 (b) Deviance residuals against the linear predictor: exits above zero, censored jobs below, no extreme values. (c) Profile log-likelihood for the frailty SD $\sigma$
 (all covariates, delayed entry), refitting every other parameter at each fixed $\sigma$; dotted line, the 95\% limit
 for a parameter on its boundary.}
-\end{minipage}%
-\hspace{\gutter}%
-% ======================================================================
-% column 3: table, frailty, conclusions
-% ======================================================================
-\begin{minipage}[t]{\colw}
-\bodysize
-\sect{Parameter estimates}
-{\sffamily\fontsize{11.5}{16}\selectfont\color{muted}{\color{fg}\textbf{Table 1.}}\hspace{0.4em}Parameter estimates (SE). Coefficients are log hazard ratios.}\par\vspace{0.3em}
-{\tabfont\fontsize{11.5}{15.5}\selectfont
-\setlength{\tabcolsep}{5pt}
-\input{figures/tab_estimates.tex}\par\vspace{0.3em}
-{\fontsize{10}{13.5}\selectfont\color{muted}\input{figures/tab_estimates_foot.tex}}\par}
 
-\sect{Is there unobserved heterogeneity?}
+\vspace{1.4em}
+\sect{About this version}
+{\fontsize{12.5}{16.5}\selectfont\color{soft}Presented in March 2016; revised in November 2026, and laid out again in December 2026 with the same results. The 2016 analysis was partly built in R; the code has been fixed and streamlined, with every model fitted by \texttt{optim}. The 2016 frailty model was fitted in mle, a likelihood language written by the course instructor (Holman 2003), and has been rebuilt in R: the refit integrates the frailty by Gauss--Hermite quadrature, uses delayed entry, and reproduces the 2016 log-likelihood. \textbf{Corrected from 2016:} the Cox partial likelihood (exponent $\delta_i$, risk set $R(t_i)$); the Kaplan--Meier and frailty notation; the standard errors of $\sigma$, $a$ and $b$ in the frailty column, which had each been typed one row out of place; the obesity cut-off (BMI above 30, as analysed); and the outcome (leaving employment, not unemployment). Standard errors come from \texttt{optim}'s Hessian: within 1\% of 2016's for the log-normal model, while mle's 2016 frailty-column standard errors were 3--7\% larger. Code and data: github.com/lubingas/obesity-employment-2016.
+
+Holman DJ (2003). mle: A programming language for building likelihood models. Version 2.1. Data: AHRQ, Medical Expenditure Panel Survey, Panel 14 (2009--2010).
+\par}
+\end{minipage}%
+\hspace{1.7cm}%
+\begin{minipage}[t]{17.4cm}
+\worksize
+\sect{All estimates}
+{\sffamily\fontsize{13}{17}\selectfont\color{soft}{\color{ink}\textbf{Table 1.}}\hspace{0.4em}Parameter estimates (SE). Coefficients are log hazard ratios.}\par\vspace{0.3em}
+{\tabfont\fontsize{14.5}{21.5}\selectfont
+\setlength{\tabcolsep}{7pt}
+\input{figures/tab_estimates.tex}\par\vspace{0.3em}
+{\fontsize{11.5}{15}\selectfont\color{soft}\input{figures/tab_estimates_foot.tex}}\par}
+
+
+\vspace{1.4em}
+\sect{No sign of unobserved heterogeneity}
 With all covariates, $\hat\sigma = 0$ whether entry is handled by delayed entry or as in 2016 (${\mathrm{LR} = 0}$, ${p = 0.5}$),
-and the BMI estimate does not move. The profile likelihood is highest at $\sigma = 0$ and rules out $\sigma \ge 0.5$ (Figure 3c).
+and the BMI estimate does not move. The profile likelihood is highest at $\sigma = 0$ and rules out $\sigma \ge 0.5$ (Figure 4c).
 
 With BMI alone, $\hat\sigma = 0.83$ (${\mathrm{LR} = 16.3}$, ${p < 0.001}$): the frailty stands in for the omitted covariates.
 Across six baselines with normal or gamma frailty, a frailty appears only with too few covariates or a rigid baseline.
 With all covariates, the log-normal model without frailty has the lowest AIC (6,791).
 
-\sect{Conclusions}
-Obese workers had a \textbf{20\% higher hazard of leaving employment} (HR 1.20, 95\% CI 1.06--1.37). The estimate is the same in the Cox, log-normal and frailty models.
 
-The BMI effect is proportional over time, the log-normal baseline fits best, and there is no sign of unobserved heterogeneity once the covariates are in the model.
-
-\textbf{Limits.} BMI was measured partway through follow-up, so leaving work could have led to weight gain (reverse causation). Exit dates were reconstructed from round data, all exits are treated alike, and there is one panel. An extension with MEPS 2009--2018 and the NLSY79 (1982--2021), measuring BMI before follow-up and splitting exits by reason, is under way.
-
-\vspace{0.8em}
-{\color{border}\rule{\linewidth}{0.8pt}}\par
-{\sffamily\fontsize{10.5}{14.5}\selectfont\color{muted}\textbf{About this version.} Revised November 2026 from the poster presented in March 2016. The 2016 analysis was partly built in R; the code has been fixed and streamlined, with every model fitted by \texttt{optim}. The 2016 frailty model was fitted in mle, a likelihood language written by the course instructor (Holman 2003), and has been rebuilt in R: the refit integrates the frailty by Gauss--Hermite quadrature, uses delayed entry, and reproduces the 2016 log-likelihood. \textbf{Corrected from 2016:} the Cox partial likelihood (exponent $\delta_i$, risk set $R(t_i)$); the Kaplan--Meier and frailty notation; the standard errors of $\sigma$, $a$ and $b$ in the frailty column, which had each been typed one row out of place; the obesity cut-off (BMI above 30, as analysed); and the outcome (leaving employment, not unemployment). Standard errors come from \texttt{optim}'s Hessian: within 1\% of 2016's for the log-normal model, while mle's 2016 frailty-column standard errors were 3--7\% larger. Code and data: github.com/lubingas/obesity-employment-2016.
-
-Holman DJ (2003). mle: A programming language for building likelihood models. Version 2.1. Data: AHRQ, Medical Expenditure Panel Survey, Panel 14 (2009--2010).\par}
+\vspace{1.4em}
+\sect{Why a log-normal baseline}
+Of six baselines fitted without covariates, the log-normal has the lowest AIC (6,974; log-logistic 7,003, Weibull 7,103).
 \end{minipage}
 \end{document}

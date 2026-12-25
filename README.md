@@ -2,7 +2,7 @@
 
 Do obese workers leave employment sooner? This is my UW CSSS 544 (event history analysis) project from 2016, partly built in R at the time. In 2026 I fixed and streamlined the code, now fitting every model with `optim`, and rebuilt in R the frailty model I originally fitted in mle.
 
-**Poster:** [`prj_poster.pdf`](prj_poster.pdf) (revised November 2026). The poster as presented in March 2016 is [`prj_poster_2016.pdf`](prj_poster_2016.pdf).
+**Poster:** [`prj_poster.pdf`](prj_poster.pdf) (revised December 2026: page 1 is the poster, page 2 the working). The poster as presented in March 2016 is [`prj_poster_2016.pdf`](prj_poster_2016.pdf).
 
 ## Data and methods
 
@@ -86,7 +86,7 @@ The Cox and log-normal coefficients and log-likelihoods match 2016 to every prin
 
 ## Poster corrections (November 2026)
 
-The poster was rebuilt in LaTeX with the fonts and colours of my website: Source Serif 4 and Inter, both under the SIL Open Font License, shipped in `fonts/`. All figures and Table 1 are produced by `R/06_poster.R`.
+The poster is built in LaTeX with the fonts and colours of my website and talks: EB Garamond, Source Sans 3 and Garamond-Math, all under the SIL Open Font License, shipped in `fonts/`. All figures and Table 1 are produced by `R/06_poster.R`.
 
 **Fixed from 2016:**
 
@@ -247,7 +247,7 @@ You need these R packages: `statmod`, `tikzDevice`, `png` (with `survival` and `
 | `figures/` | Poster figures and Table 1, written by `06_poster.R` |
 | `prj_poster.tex`, `prj_poster.pdf` | The revised poster |
 | `prj_poster_2016.pdf` | The poster as presented in 2016 |
-| `fonts/` | Source Serif 4 and Inter (SIL Open Font License) |
+| `fonts/` | EB Garamond, Source Sans 3 and Garamond-Math; also Source Serif 4 and Inter, used by the November version (SIL Open Font License) |
 | `Data/prj_analysis.R` | The 2016 analysis, left as written in 2016, so it still points at the old Windows paths |
 | `Data/mepsempcsv.csv` | The analysis file, one row per person |
 
